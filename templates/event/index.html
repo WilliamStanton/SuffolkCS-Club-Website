@@ -1,0 +1,87 @@
+{% extends "main.html" %}
+{% load static %}
+
+<!-- Page Info -->
+{% block TITLE %}Events | Workshops, Meetups & Hackathons{% endblock %} <!-- Page Title -->
+{% block DESC %}Discover upcoming Suffolk Computer Science Club events, including coding workshops, guest speaker sessions, hackathons, and more.{% endblock %} <!-- Page Desc -->
+
+<!-- Stylesheets -->
+{% block STYLESHEETS %}
+    <link rel="stylesheet" href="{% static 'css/posts.css' %}">
+{% endblock %}
+
+<!-- Page Body -->
+{% block BODY %}
+    <section id="main">
+        <div class="hero">
+            <div class="info">
+                <h1>Club Events</h1>
+                <p>
+                    Our events are the heart of the club. Whether you're
+                    coding side-by-side in a Hackathon, solving Leetcode problems as a team, or diving
+                    into late-night Study Sessions, there's always something happening.
+                </p>
+                <a href="{% url 'discord' %}" class="bbtn">Get Event Updates</a>
+            </div>
+            <div>
+{#                <img src="/media/images/main/tour.jpg" alt="club meeting">#}
+            </div>
+        </div>
+    </section>
+
+    <section class="posts">
+        <h2>Upcoming Events</h2>
+        <div class="card-container">
+        {% for event in events %}
+            <div class="card">
+                <div class="img-overlay">
+                    <h4>{{ event.date }}</h4>
+                    <img src="/media/{{ event.image }}" alt="{{ event.title }} Club Event">
+                </div>
+                <div class="info">
+                    <h4>Presented by {{ event.hosts }}</h4>
+                    <h3>{{ event.title }}</h3>
+                    <p>
+                        {{ event.description }}
+                    </p>
+
+                    <a href="{% url 'event' slug=event.slug %}" class="btn">More Info</a>
+                </div>
+            </div>
+
+            {% empty %}
+                <p>No upcoming events yet. <a href="{% url 'discord' %}">Join our discord for updates!</a></p>
+        {% endfor %}
+        </div>
+    </section>
+
+    {% if past_events %}
+        <section class="posts">
+            <h2>Previous Events</h2>
+            <div class="card-container">
+                {% for event in past_events %}
+                    <div class="card">
+                        <div class="img-overlay">
+                            <h4>{{ event.date }}</h4>
+                            <img src="/media/{{ event.image }}" alt="{{ event.title }} Club Event">
+                        </div>
+                        <div class="info">
+                            <h4>Presented by {{ event.hosts }}</h4>
+                            <h3>{{ event.title }}</h3>
+                            <p>
+                                {{ event.description }}
+                            </p>
+
+                            <a href="{% url 'event' slug=event.slug %}" class="btn">More Info</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+
+    <!-- Scripts -->
+    <script>
+
+    </script>
+{% endblock BODY %}

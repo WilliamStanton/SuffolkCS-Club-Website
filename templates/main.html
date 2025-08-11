@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SuffolkCS - {% block TITLE %}{% endblock %}</title>
+    <meta name="description" content="{% block DESC %}Join the Suffolk Computer Science Club to explore programming, build projects, attend workshops, connect with peers, and more in a welcoming student-led community.{% endblock %}">
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    {% block STYLESHEETS %}{% endblock %}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <meta property="og:title" content="Suffolk Computer Science Club">
+    <meta property="og:description" content="Student-led club at Suffolk County Community College helping peers grow technical skills, connect, and prepare for careers in tech.">
+    <meta property="og:image" content="https://suffolkcs.org/media/images/main/nav-logo.png">
+    <meta property="og:url" content="https://suffolkcs.org/">
+    <meta property="og:type" content="website">
+
+    <meta name="theme-color" content="#1E1E1E">
+</head>
+<body>
+<!-- Header -->
+<header>
+    <a href="/"><img src="/media/images/main/nav-logo.svg" alt="logo"></a>
+
+    <ul>
+        <a href="/"><li>Home</li></a>
+        <a href="{% url 'event_home' %}"><li>Events</li></a>
+        <a href="{% url 'project_home' %}"><li>Projects</li></a>
+        <a href="{% url 'discord' %}"><li>Discord</li></a>
+    </ul>
+</header>
+
+<!-- Body -->
+{% block BODY %}{% endblock %}
+
+<!-- Footer -->
+<footer>
+    <div class="staying-connected">
+{#        <p>Staying Connected</p>#}
+        <div class="socials">
+            <a href="{% url 'discord' %}"><img src="/media/images/main/discord.svg" alt="logo"></a>
+{#            <a href="#"><img src="/media/images/main/insta.svg" alt="instagram"></a>#}
+{#            <a href="#"><img src="/media/images/main/newsletter.svg" alt="newsletter"></a>#}
+        </div>
+    </div>
+    <div class="info">
+        <h3>Suffolk Computer Science Club</h3>
+        <p>
+            Riverhead Technology Building, Room 206, Ammerman Campus
+        </p>
+    </div>
+    <div class="logo-wrapper">
+        <img src="/media/images/main/footer-logo.svg" alt="logo">
+    </div>
+</footer>
+</body>
+</html>

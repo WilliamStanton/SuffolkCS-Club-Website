@@ -1,0 +1,76 @@
+{% extends "main.html" %}
+{% load static %}
+
+<!-- Page Info -->
+{% block TITLE %}{{ event.title }}{% endblock %} <!-- Page Title -->
+{% block DESC %}{{ event.description }}{% endblock %} <!-- Page Desc -->
+
+<!-- Stylesheets -->
+{% block STYLESHEETS %}
+    <link rel="stylesheet" href="{% static 'css/posts.css' %}">
+{% endblock %}
+
+<!-- Page Body -->
+{% block BODY %}
+    <section id="main" style="background-image: url('/media/{{ event.image }}'); background-size:cover; background-blend-mode: soft-light; background-color: #ffffffb0;" >
+        <div class="hero">
+            <div class="info">
+                <div>
+                    <h4>Hosted by {{ event.hosts }} on {{ event.date }}{% if event.upcoming is False %} (PAST EVENT){% endif %}</h4>
+                    <h1>{{ event.title }}</h1>
+                    <p>
+                        {{ event.description }}
+                    </p>
+                </div>
+            </div>
+        </div>
+        {% if event.upcoming is False %}<a href="{% url 'discord' %}" class="bbtn">Get Event Updates</a>{% endif %}
+    </section>
+
+    <section id="main">
+        <div>
+            <h5>📍 Event Location</h5>
+            {% if event.location == 'Riverhead Technology Building, Room 206' %}
+                <p>{% if not event.upcoming %}Was at {% endif %}Ammerman Campus on {{ event.date }} in the Riverhead Technology Building, Room 206.</p>
+            {% else %}
+                <p>{% if not event.upcoming %}Was at {% endif %}{{ event.location }}, {{ event.date }}.</p>
+            {% endif %}
+        </div>
+        {% if event.links.all|length > 0 %}
+            <div>
+                <h5>🔗 Event Resources</h5>
+                <p>Resources used for this event</p>
+                {% for link in event.links.all %}
+                    <a href="{{ link.url }}" class="bbtn" target="_blank" rel="noopener" onclick>{{ link.title }}</a>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </section>
+
+    <section class="posts">
+        <h5>Other Upcoming Events</h5>
+        <div class="card-container">
+            {% for event in event_list %}
+                <div class="card">
+                    <img src="/media/{{ event.image }}" alt="{{ event.title }} Club Event">
+                    <div class="info">
+                        <h4>Presented by {{ event.hosts }} {{ event.date }}</h4>
+                        <h3>{{ event.title }}</h3>
+                        <p>
+                            {{ event.description }}
+                        </p>
+                        <a href="{% url 'event' slug=event.slug %}" class="btn">More Info</a>
+                    </div>
+                </div>
+
+                {% empty %}
+                    <p>There are no upcoming events. Join <a href="{% url 'discord' %}">our discord</a> to be notified of new events!</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script>
+
+    </script>
+{% endblock BODY %}

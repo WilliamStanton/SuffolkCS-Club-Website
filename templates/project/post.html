@@ -1,0 +1,85 @@
+{% extends "main.html" %}
+{% load static %}
+
+<!-- Page Info -->
+{% block TITLE %}{{ post.title }}{% endblock %} <!-- Page Title -->
+{% block DESC %}{{ post.description }}{% endblock %} <!-- Page Desc -->
+
+<!-- Stylesheets -->
+{% block STYLESHEETS %}
+    <link rel="stylesheet" href="{% static 'css/posts.css' %}">
+    <link rel="stylesheet" href="{% static 'css/project.css' %}">
+{% endblock %}
+
+<!-- Page Body -->
+{% block BODY %}
+    <section id="main">
+        <div class="hero">
+            <div class="info">
+                <div>
+                    <h4>{% if post.complete == True %}Completed{% else %}Started{% endif %} {{ post.date }}</h4>
+                    <h1>{{ post.title }}</h1>
+                    <p>
+                        {{ post.description }}
+                    </p>
+                </div>
+                <!-- Post Content  -->
+                <div>
+                    <h5>About</h5>
+                    <p>{{ post.content }}</p>
+                </div>
+
+                <div>
+                    <h5>Project Members</h5>
+                    <p>{{ post.students }}</p>
+                </div>
+
+                <!-- Post Links -->
+                {% if post.links.all|length > 0 %}
+                    <div>
+                        <h5>Relevant Links</h5>
+                        {% for link in post.links.all %}
+                            <a href="{{ link.url }}" class="bbtn" target="_blank" rel="noopener">{{ link.title }}</a>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            <img class="full" src="/media/{{ post.image }}" alt="{{ post.title }} Project Post">
+        </div>
+
+
+    </section>
+
+    <!-- Post Comments -->
+    <section id="comments">
+        <div class="comment-container">
+            <h2>Comments ({{ post.comments.all|length }})</h2>
+            {% for comment in post.comments.all %}
+                <div class="comment">
+                    <h3>{{ comment.name }}</h3>
+                    <p>{{ comment.content }}</p>
+                </div>
+            {% empty %}
+                <p>No comments have been made yet.</p>
+            {% endfor %}
+        </div>
+        <form action="" method="post">
+            <h3>Join the Discussion!</h3>
+            {% csrf_token %}
+            {{ form.as_div }}
+            <button id="submit-form" type="submit">Submit</button>
+        </form>
+    </section>
+
+
+    <!-- Scripts -->
+    <script>
+        const submit = document.getElementById('submit-form') // submit btn
+        submit.style.display = 'none'
+
+        // show submit btn when recaptcha is completed
+        function captchaCallback() {
+            submit.style.display = ''
+        }
+    </script>
+{% endblock BODY %}

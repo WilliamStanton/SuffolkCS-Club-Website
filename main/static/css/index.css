@@ -1,0 +1,155 @@
+h2 {
+    font-size: 42px;
+}
+
+#main .posts {
+    padding: 36px 24px;
+    background-color: #D9D9D9;
+    display: flex;
+    justify-content: space-evenly;
+    box-shadow: rgba(0, 0, 0, 0.25) 1.95px 1.95px 2.6px;
+}
+
+#main .posts a {
+    font-size: 20px;
+}
+
+@media only screen and (max-width: 600px) {
+    #main .posts {
+        padding: 24px;
+    }
+
+    #main .posts a {
+        font-size: 16px;
+    }
+}
+
+#about {
+    background-color: #CECECE;
+    text-align: right;
+    gap: 36px;
+}
+
+#about .about {
+    display: flex;
+    justify-content: space-between;
+    gap: 2em;
+}
+
+@media only screen and (max-width: 1400px) {
+    #about .about {
+        align-items: center;
+    }
+
+    #about h3 {
+        font-size: 22px;
+    }
+
+    #about p {
+        font-size: 18px;
+    }
+}
+
+#about .about .members img {
+    max-height: 400px;
+    width: 100%;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+
+#about .about .info {
+    max-width: 50%;
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+    align-items: flex-end;
+    gap: 12px;
+    justify-content: center;
+}
+
+#about .initiatives {
+    text-align: center;
+}
+
+@media only screen and (max-width: 1000px) {
+    #about p {
+        font-size: 18px;
+    }
+
+    #about .about {
+        flex-direction: column;
+    }
+
+    #about .about .info {
+        max-width: 100%;
+    }
+}
+
+#projects {
+    background-image: url("/media/images/main/projects-bg.png");
+    gap: 36px;
+}
+
+#projects .bbtn {
+    align-self: center;
+}
+
+#projects .project-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 26px;
+}
+
+#projects .project-container .project {
+    display: flex;
+    flex-direction: row-reverse;
+    background-color: #D9D9D999;
+    padding: 16px;
+    width:  49%;
+    gap: 24px;
+    text-align: left;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    justify-content: space-between;
+    box-sizing: border-box;
+}
+
+#projects .project-container .project img {
+    max-height: 50px;
+}
+
+@media only screen and (max-width: 1580px) {
+    #projects .project-container .project {
+        width: 48%;
+    }
+}
+
+@media only screen and (max-width: 1000px) {
+    #projects p {
+        font-size: 18px;
+    }
+
+    #projects .project-container .project {
+        width: 100%;
+    }
+}
+
+#projects .project-container .project .project-info {
+    display: flex;
+    flex-direction: column;
+}
+
+#projects .project-container .project .img {
+    width: 140px;
+    align-content: center;
+    text-align: right;
+}
+
+#projects .project-container .project h3 {
+    font-size: 28px;
+}
+
+#projects .project-container .project h3, p {
+    margin: 0;
+}

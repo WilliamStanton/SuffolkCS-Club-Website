@@ -1,0 +1,101 @@
+{% extends "main.html" %}
+{% load static %}
+
+<!-- Page Info -->
+{% block TITLE %}Projects | Discover Student Computer Science Projects{% endblock %} <!-- Page Title -->
+{% block DESC %}Student-lead Projects are where ideas come to life with code!{% endblock %} <!-- Page Desc -->
+
+<!-- Stylesheets -->
+{% block STYLESHEETS %}
+    <link rel="stylesheet" href="{% static 'css/posts.css' %}">
+    <link rel="stylesheet" href="{% static 'css/project.css' %}">
+{% endblock %}
+
+<!-- Page Body -->
+{% block BODY %}
+    <section id="main">
+        <div class="hero" style="flex-direction:column !important">
+            <div class="info">
+                <h1>Student Projects</h1>
+                <p>
+                    Our student-led projects are where ideas come to life. From Hackathons and Machine Learning
+                    to Embedded Systems and Web Apps, club members collaborate to build, learn, and innovate together.
+                </p>
+            </div>
+
+            <div class="filter">
+                {% for category in category_list %}
+                    <button id="{{ category.title }}" class="expand">{{ category.emoji }} {{ category.title }}</button>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    {% if complete_projects or wip_projects %}
+        <section class="posts">
+            <h2>Completed Projects</h2>
+            <p>Explore student-led projects that showcase innovation, problem-solving, and practical application of technology.</p>
+            <div class="card-container">
+                {% for post in complete_projects %}
+                    <div class="card">
+                        <div class="img-overlay">
+                            <h4 id="{{ post.category.title }}">{{ post.category }}</h4>
+                            <img src="/media/{{ post.image }}" alt="{{ post.title }} Project Post">
+                        </div>
+                        <div class="info">
+                            <h4>{{ post.students }}</h4>
+                            <h3>{{ post.title }}</h3>
+                            <p>
+                                {{ post.description }}
+                            </p>
+
+                            <a href="{% url 'project_post' slug=post.slug %}" class="btn">Read More</a>
+                        </div>
+                    </div>
+
+                    {% empty %}
+                        <p>No completed projects yet.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="posts">
+            <h2>WIP Projects</h2>
+            <p>Take a look at ongoing student-driven projects that highlight collaboration, experimentation, and learning in real time.</p>
+            <div class="card-container">
+                {% for post in wip_projects %}
+                    <div class="card">
+                        <div class="img-overlay">
+                            <h4 id="{{ post.category.title }}">{{ post.category }}</h4>
+                            <img src="/media/{{ post.image }}" alt="{{ post.title }} Project Post">
+                        </div>
+                        <div class="info">
+                            <h4>{{ post.students }}</h4>
+                            <h3>{{ post.title }}</h3>
+                            <p>
+                                {{ post.description }}
+                            </p>
+
+                            <a href="{% url 'project_post' slug=post.slug %}" class="btn">Read More</a>
+                        </div>
+                    </div>
+
+                    {% empty %}
+                    <p>No WIP projects yet. <a href="{% url 'discord' %}">Join our discord to find one!</a></p>
+                {% endfor %}
+            </div>
+        </section>
+        {% else %}
+            <section class="posts">
+                <p>No projects yet. <a href="{% url 'discord' %}">Join our discord to find someone to work with!</a></p>
+            </section>
+    {% endif %}
+
+
+    <!-- Scripts -->
+    <script src="{% static 'js/filter.js' %}"></script>
+
+    <script>
+
+    </script>
+{% endblock BODY %}

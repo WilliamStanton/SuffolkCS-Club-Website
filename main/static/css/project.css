@@ -1,0 +1,65 @@
+.filter {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    background-color: transparent;
+    padding: 12px 0;
+}
+
+@media only screen and (max-width: 1500px) {
+    #main .hero .info {
+        max-width: 100%;
+    }
+}
+
+@media only screen and (max-width: 1000px) {
+    .filter {
+        flex-direction: column;
+    }
+
+    .filter button {
+        width: 100%;
+    }
+}
+
+.filter h2 {
+    font-size: 24px;
+}
+
+.full {
+    max-height: 500px !important;
+}
+
+.comments {
+
+}
+
+#comments h3 {
+    margin: 0;
+}
+
+.comment-container .comment {
+    padding: 12px 0;
+    border-bottom: 1px dashed black;
+}
+
+.comment-container .comment:last-child {
+    border-bottom: 0 solid transparent;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: max-content;
+}
+
+form div {
+    display: flex;
+    flex-direction: column;
+    max-width: max-content;
+}
+
+#comments {
+    background-color: #CECECE;
+}

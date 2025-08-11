@@ -1,0 +1,138 @@
+{% extends "main.html" %}
+{% load static %}
+
+<!-- Page Info -->
+{% block TITLE %}Home | An awesome student-led community{% endblock %} <!-- Page Title -->
+{% block DESC %}Join the Suffolk Computer Science Club to explore programming, build projects, attend workshops, connect with peers, and more in a welcoming student-led community.{% endblock %} <!-- Page Desc -->
+
+<!-- Stylesheets -->
+{% block STYLESHEETS %}
+    <link rel="stylesheet" href="{% static 'css/index.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+{% endblock %}
+
+<!-- Page Body -->
+{% block BODY %}
+    <section id="main">
+        <div class="hero">
+            <div class="info">
+                <h1>Suffolk Comm. College <br>Computer Science Club</h1>
+                <p>
+                    We are a student-led Computer Science organization which aims to help students grow their
+                    technical skills, connect with peers, and help build a strong foundation for
+                    future careers in tech.
+                </p>
+                <a href="/event" class="bbtn expand">Get Involved</a>
+            </div>
+            <div>
+                <img src="/media/images/main/meeting.png" alt="club meeting">
+            </div>
+        </div>
+        {% if events %}
+            <div class="posts">
+                {% for event in events %}
+                    <a href="{% url 'event' event.slug %}">{{ event.title }} - {{ event.date }}</a>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </section>
+
+    <section id="about">
+        <div class="about">
+            <div class="members">
+                <img src="/media/images/main/tour.jpg">
+            </div>
+            <div class="info">
+                <h2>About Us</h2>
+                <p>
+                    At the Suffolk Computer Science Club, we foster a welcoming and engaging
+                    environment for students interested in programming and computer science. We are student run, and provide
+                    access to educational resources, technical workshops, and networking opportunities
+                    to help members grow both academically and professionally.
+                </p>
+{#                <a href="#" class="btn expand">View Full Board</a>#}
+            </div>
+        </div>
+        <div class="initiatives">
+            <h2>Our Initiatives</h2>
+            <div class="card-container">
+                <div class="card">
+                    <img src="/media/images/main/techworkshops.png">
+                    <div class="info">
+                        <h3>Technical Workshops</h3>
+                        <p>
+                            Lead by board members, professors, alumni, and more, these workshops introduce todays relevant programming concepts and skills
+                        </p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="/media/{% if events %}{{ events.0.image }}{% elif past_events %}{{ past_events.0.image }}{% else %}images/main/tour.jpg{% endif %}">
+                    <div class="info">
+                        <h3>Club Events</h3>
+                        <p>
+                            Engage with like-minded club members at events such as Hackathons, Group Leetcoding, Study Sessions, and a lot more!
+                        </p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="/media/images/main/future.png">
+                    <div class="info">
+                        <h3>Career Planning</h3>
+                        <p>
+                            Improve your resume, learn about new industry tech, and learn about and connect with local employers looking for interns!
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <a href="{% url 'event_home' %}" class="btn expand">View Upcoming Events</a>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div>
+            <h2>Projects</h2>
+            <p>Our student-lead projects showcase the collaboration and technical skills of our club members.</p>
+        </div>
+
+        <div class="project-container">
+            <div class="project">
+                <div class="img"><img src="/media/images/main/ml.png" alt="hackathon projects"></div>
+                <div class="project-info">
+                    <h3>Artificial Intelligence</h3>
+                    <p>Intelligence seamlessly embedded to power smarter experiences.</p>
+{#                    <a href="{% url "project_home" %}">View</a>#}
+                </div>
+            </div>
+            <div class="project">
+                <div class="img"><img src="/media/images/main/code.png" alt="hackathon projects"></div>
+                <div class="project-info">
+                    <h3>Machine Learning</h3>
+                    <p>Adaptive models that evolve in real time to keep solutions ahead.</p>
+{#                    <a href="{% url "project_home" %}">View</a>#}
+                </div>
+            </div>
+            <div class="project">
+                <div class="img"><img src="/media/images/main/phone.png" alt="hackathon projects"></div>
+                <div class="project-info">
+                    <h3>Web Apps</h3>
+                    <p>Powerful apps built for the web with responsive interfaces.</p>
+{#                    <a href="{% url "project_home" %}">View</a>#}
+                </div>
+            </div>
+            <div class="project hover-animate animate__zoomIn">
+                <div class="img"><img src="/media/images/main/hackathon.png" alt="hackathon projects"></div>
+                <div class="project-info">
+                    <h3>Hackathon</h3>
+                    <p>Focus on rapid prototyping and cross-functional teamwork.</p>
+{#                    <a href="{% url "project_home" %}">View</a>#}
+                </div>
+            </div>
+        </div>
+        <a href="{% url "project_home" %}" class="bbtn expand">View All Projects</a>
+    </section>
+
+    <!-- Scripts -->
+    <script>
+
+    </script>
+{% endblock BODY %}
